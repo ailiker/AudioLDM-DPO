@@ -1,0 +1,8 @@
+base_checkpoint: checkpoints/audioldm-s-full-v2.ckpt
+dpo_checkpoint: checkpoints/ver5_audioldm_dpo.ckpt
+model_name: audioldm-s-full-v2
+seed: 42
+duration: 10
+ddim_steps: 200
+guidance_scale: 2.5
+sample_rate: 16000

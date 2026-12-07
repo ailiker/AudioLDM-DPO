@@ -1,0 +1,52 @@
+algorithm: Diffusion-DPO
+version: 5
+model_name: audioldm-s-full-v2
+start_checkpoint: pretrained audioldm-s-full-v2
+preference_pairs: 2460
+prompts: 410
+audios: 1640
+lora_rank: 16
+lora_alpha: 16
+lora_dropout: 0.0
+learning_rate: 1.0e-05
+optimizer: AdamW
+scheduler: null
+learning_rate_schedule: constant 1e-5
+schedule_extension: ver1 has no epoch-dependent learning-rate scheduler. Epochs 1-10
+  stay at 1e-5, the same constant schedule as ver1. Epochs 11-30 extend that schedule
+  by keeping 1e-5 with no decay, warmup, or rescaling.
+weight_decay: 0.01
+epochs: 30
+effective_batch_size: 16
+micro_batch_size_per_gpu: 2
+gradient_accumulation: 2
+world_size: 4
+optimizer_updates_per_epoch: 154
+backend: nccl
+beta_dpo: 1000.0
+lambda_ref: 0.0
+reference_penalty: false
+gradient_clip: 1.0
+mixed_precision: bf16
+seed: 42
+trainable_parameters: 1802240
+prediction_type: eps
+mse_reduction: mean over non-batch dimensions
+beta_scaling: -0.5 * beta_dpo
+same_timestep_and_noise: true
+lora_targets:
+- CrossAttention.to_q
+- CrossAttention.to_k
+- CrossAttention.to_v
+- CrossAttention.to_out.0
+reference_regularization: not applied
+chosen_mse: mean policy epsilon MSE on chosen latents
+rejected_mse: mean policy epsilon MSE on rejected latents
+full_model_epochs:
+- 10
+- 15
+- 20
+- 25
+- 30
+differences_from_ver1: epochs 30; 4-GPU DDP with micro 2 and accumulation 2; constant
+  learning rate 1e-5 extended from 10 epochs to 30 because ver1 has no scheduler
